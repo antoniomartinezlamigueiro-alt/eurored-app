@@ -1,0 +1,627 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0B1620">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Eurored">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-192.png">
+<title>Eurored</title>
+<style>
+:root{--bg:#0B1620;--card:#13222F;--ln:#22384A;--nav:#0E1C28;--tx:#EAF2F7;--mu:#9FB3C3;--st:#FF8C98;--ad:#5FE3A1;--de:#F5B94A;--ag:#6FB8FF;--rojo:#FF6B7A;--amb:#F5B94A;--ver:#3DD68C}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--tx);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+body{min-height:100vh;min-height:100dvh}
+a{color:var(--ag)}
+button{font:inherit;color:inherit;cursor:pointer}
+.n{font-variant-numeric:tabular-nums}
+[hidden]{display:none!important}
+#login{min-height:100dvh;display:flex;flex-direction:column;justify-content:center;padding:32px 24px;gap:14px;max-width:440px;margin:0 auto}
+#login h1{margin:0;font-size:30px;font-weight:650}
+#login p{margin:0;color:var(--mu)}
+label{font-size:13px;color:var(--mu)}
+input[type=password],input[type=search]{width:100%;height:48px;border-radius:14px;border:1px solid var(--ln);background:var(--card);color:var(--tx);padding:0 14px;font:inherit;font-size:16px}
+.chk{display:flex;align-items:center;gap:10px;min-height:44px;color:var(--tx);font-size:15px}
+.chk input{width:22px;height:22px}
+.btn{height:50px;border-radius:14px;border:0;background:var(--tx);color:var(--bg);font-weight:650;font-size:16px}
+.err{color:var(--rojo);min-height:20px;font-size:14px}
+header{position:sticky;top:0;z-index:5;background:var(--bg);padding:calc(14px + env(safe-area-inset-top)) 18px 10px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.eyebrow{font-size:12px;letter-spacing:.16em;font-weight:650;color:var(--mu)}
+header h1{margin:2px 0 0;font-size:27px;font-weight:650}
+.sub{font-size:13px;color:var(--mu);margin-top:2px}
+.ib{width:44px;height:44px;border-radius:14px;border:1px solid var(--ln);background:var(--card);display:flex;align-items:center;justify-content:center;flex:none}
+main{padding:4px 14px calc(100px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:14px;max-width:720px;margin:0 auto}
+.card{background:var(--card);border:1px solid var(--ln);border-radius:18px;padding:14px 16px}
+.card h2{margin:0 0 10px;font-size:15px;font-weight:650;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.tile{background:var(--card);border:1px solid var(--ln);border-radius:18px;padding:14px;display:flex;flex-direction:column;gap:4px;text-align:left;text-decoration:none;color:var(--tx);width:100%}
+.tile .k{font-size:12px;font-weight:650;letter-spacing:.08em}
+.tile .v{font-size:22px;font-weight:650;white-space:nowrap}
+.tile .s{font-size:13px;color:var(--mu)}
+.big{font-size:32px;font-weight:650;margin-top:2px}
+.fila{display:flex;justify-content:space-between;gap:10px;font-size:14px;padding:7px 0;border-top:1px solid rgba(34,56,74,.6)}
+.fila:first-of-type{border-top:0}
+.fila .l{min-width:0;overflow-wrap:anywhere}
+.fila .r{flex:none;text-align:right}
+.mu{color:var(--mu)}
+.dot{width:9px;height:9px;border-radius:50%;flex:none;margin-top:6px;display:inline-block}
+.av{display:flex;gap:10px;align-items:flex-start;font-size:14px;line-height:1.35;padding:5px 0}
+.pill{font-size:12px;font-weight:650;border-radius:999px;padding:3px 9px;color:var(--bg);background:var(--amb);white-space:nowrap}
+.seg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;background:var(--card);border:1px solid var(--ln);border-radius:14px;padding:4px}
+.seg button{height:40px;border-radius:10px;border:0;background:transparent;color:var(--mu);font-weight:650}
+.seg button.on{background:var(--de);color:var(--bg)}
+.row{display:flex;justify-content:space-between;gap:10px;align-items:center;width:100%;text-align:left;background:none;border:0;border-top:1px solid rgba(34,56,74,.6);padding:10px 0;min-height:48px}
+.row:first-child{border-top:0}
+.row .t{font-size:15px;font-weight:600}
+.row .d{font-size:12.5px;color:var(--mu);margin-top:2px}
+.more{width:100%;min-height:44px;border-radius:12px;border:1px solid var(--ln);background:transparent;color:var(--tx);margin-top:8px}
+details{border-top:1px solid rgba(34,56,74,.6);padding-top:8px;margin-top:8px}
+summary{cursor:pointer;color:var(--ag);font-size:14px;font-weight:600;min-height:32px}
+details ul{margin:8px 0 0;padding-left:18px;font-size:13.5px;line-height:1.45;color:var(--tx)}
+nav{position:fixed;left:0;right:0;bottom:0;z-index:6;background:var(--nav);border-top:1px solid var(--ln);display:grid;padding-bottom:env(safe-area-inset-bottom)}
+nav button{background:none;border:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-size:11px;color:var(--mu);height:64px}
+nav button.on{font-weight:650}
+nav svg{width:22px;height:22px}
+.bar{height:8px;border-radius:99px;background:#0E1C28;overflow:hidden;margin-top:10px}
+.bar>i{display:block;height:100%;background:var(--ad)}
+#hoja{position:fixed;inset:0;z-index:20;background:rgba(3,8,12,.6);display:flex;align-items:flex-end;justify-content:center}
+#hoja .in{background:var(--bg);border:1px solid var(--ln);border-radius:22px 22px 0 0;width:100%;max-width:720px;max-height:92dvh;overflow:auto;padding:16px 16px calc(24px + env(safe-area-inset-bottom))}
+#toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:var(--tx);color:var(--bg);padding:10px 16px;border-radius:12px;font-size:14px;opacity:0;transition:opacity .25s;pointer-events:none;z-index:30}
+#toast.on{opacity:1}
+.est{font-size:12px;font-weight:650}
+.e0{color:var(--ver)}.e1{color:var(--amb)}.e2{color:var(--rojo)}
+@media (prefers-reduced-motion: reduce){#toast{transition:none}}
+</style>
+</head>
+<body>
+<div id="login">
+  <div class="eyebrow">EURORED</div>
+  <h1>Stock, aduana, deuda y agentes</h1>
+  <p>Entra con tu contraseña. Antonio: la de la app de Eurored. Chesqui: la de tu app.</p>
+  <label for="pw">Contraseña</label>
+  <input id="pw" type="password" autocomplete="current-password">
+  <label class="chk"><input id="rec" type="checkbox" checked> Recordar en este móvil</label>
+  <button class="btn" id="entrar">Entrar</button>
+  <div class="err" id="lerr" role="alert"></div>
+</div>
+
+<div id="app" hidden>
+  <header>
+    <div style="min-width:0">
+      <div class="eyebrow" id="hEye">EURORED</div>
+      <h1 id="hTit">Hoy</h1>
+      <div class="sub" id="hSub"></div>
+    </div>
+    <button class="ib" id="refrescar" aria-label="Bajar los últimos datos"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/></svg></button>
+  </header>
+  <main id="v"></main>
+  <nav id="nav" aria-label="Secciones"></nav>
+</div>
+<div id="hoja" hidden role="dialog" aria-modal="true"><div class="in" id="hojaIn"></div></div>
+<div id="toast" role="status"></div>
+
+<script>
+"use strict";
+// ======================================================== utilidades (las mismas que las apps de deuda)
+const $ = s => document.querySelector(s);
+const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const NF0 = new Intl.NumberFormat("es-ES", { maximumFractionDigits: 0, useGrouping: "always" });
+const NF2 = new Intl.NumberFormat("es-ES", { minimumFractionDigits: 2, maximumFractionDigits: 2, useGrouping: "always" });
+const NFq = new Intl.NumberFormat("es-ES", { maximumFractionDigits: 2 });
+const eur = x => NF2.format(x) + " €";
+const eur0 = x => NF0.format(Math.round(x)) + " €";
+const uds = x => NF0.format(Math.round(x || 0));
+const EPOCH = Date.UTC(2018, 0, 1), DAY = 864e5;
+const dDate = d => new Date(EPOCH + d * DAY);
+const fdate = d => { const t = dDate(d); return String(t.getUTCDate()).padStart(2, "0") + "/" + String(t.getUTCMonth() + 1).padStart(2, "0") + "/" + t.getUTCFullYear(); };
+const fshort = d => { const t = dDate(d); return String(t.getUTCDate()).padStart(2, "0") + "/" + String(t.getUTCMonth() + 1).padStart(2, "0") + "/" + String(t.getUTCFullYear()).slice(2); };
+const yearOf = d => dDate(d).getUTCFullYear();
+const now = new Date();
+const TODAY = Math.floor((Date.UTC(now.getFullYear(), now.getMonth(), now.getDate()) - EPOCH) / DAY);
+const MESES = ["ene", "feb", "mar", "abr", "may", "jun", "jul", "ago", "sep", "oct", "nov", "dic"];
+const toast = m => { const t = $("#toast"); t.textContent = m; t.classList.add("on"); clearTimeout(toast.t); toast.t = setTimeout(() => t.classList.remove("on"), 2600); };
+const norm = s => String(s || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+const ESTADOS = [["Al día", "e0"], ["Reciente", "e0"], ["Vigilar", "e1"], ["Antigua", "e2"]];
+const store = {
+  get: k => { try { return localStorage.getItem(k); } catch (e) { return null; } },
+  set: (k, v) => { try { localStorage.setItem(k, v); } catch (e) { } },
+  del: k => { try { localStorage.removeItem(k); } catch (e) { } }
+};
+
+// ======================================================== descifrado
+const b64 = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
+async function descifrar(env, pw) {
+  const base = await crypto.subtle.importKey("raw", new TextEncoder().encode(pw), "PBKDF2", false, ["deriveKey"]);
+  const key = await crypto.subtle.deriveKey({ name: "PBKDF2", hash: "SHA-256", salt: b64(env.salt), iterations: env.iter },
+    base, { name: "AES-GCM", length: 256 }, false, ["decrypt"]);
+  const gz = await crypto.subtle.decrypt({ name: "AES-GCM", iv: b64(env.iv) }, key, b64(env.ct));
+  const ds = new Blob([gz]).stream().pipeThrough(new DecompressionStream("gzip"));
+  return JSON.parse(await new Response(ds).text());
+}
+async function bajar(nombre, fresco) {
+  const r = await fetch(nombre + (fresco ? "?t=" + Date.now() : ""), { cache: fresco ? "no-store" : "default" });
+  if (!r.ok) throw new Error("sin " + nombre);
+  return r.json();
+}
+
+// ======================================================== motor de deuda (copiado de la app de Eurored al publicar)
+function motorDeuda(data) {
+// ======================================================== modelo
+let D, B, S = { vista: "resumen", anio: null, dFiltro: 0, dVen: 0, dOrden: "importe", dq: "", bq: "", bOrden: "ventas", pAnio: null, pq: "", lim: {} };
+function preparar(data) {
+  D = data;
+  // nombres en MAYÚSCULAS: barcos, titulares y clientes
+  const MAY = v => typeof v === "string" ? v.toLocaleUpperCase("es-ES") : v;
+  if (D.clientes) D.clientes = D.clientes.map(MAY);
+  for (const x of D.barcos) { x[0] = MAY(x[0]); x[1] = MAY(x[1]); }
+  const m = D.mov, n = m.d.length, nb = D.barcos.length;
+  // las regularizaciones del cuadre cuentan para la deuda, pero no son cobros reales
+  D.ajuste = new Set(D.conceptos.map((c, i) => /^regulariz/i.test(c) ? i : -1).filter(i => i >= 0));
+  D.esCobro = k => m.cob[k] && !D.ajuste.has(m.c[k]);
+  // Cada «cuenta» es un barco con un cliente (como la FICHA del Excel): si un barco cambió de dueño,
+  // las compras y los cobros de cada dueño van por separado y no se mezclan las deudas.
+  const cl = m.cl || null, idx = new Map();
+  B = []; m.a = new Int32Array(n);
+  D.cuentasCli = new Map(); D.cuentasBarco = new Map();
+  for (let k = 0; k < n; k++) {
+    const bi = m.b[k], ci = cl ? cl[k] : -1, key = bi + "|" + ci;
+    let a = idx.get(key);
+    if (a == null) {
+      a = B.length; idx.set(key, a);
+      const x = D.barcos[bi];
+      B.push({ i: a, bi, ci, nombre: x[0], titular: ci >= 0 ? D.clientes[ci] : x[1], puerto: x[2], prov: x[3], tel: (D.tels || [])[bi] || "",
+        ventas: 0, cobrado: 0, com: 0, uVenta: null, uCobro: null, primera: null, filas: [], porAnio: {} });
+      if (!D.cuentasCli.has(ci)) D.cuentasCli.set(ci, []); D.cuentasCli.get(ci).push(a);
+      if (!D.cuentasBarco.has(bi)) D.cuentasBarco.set(bi, []); D.cuentasBarco.get(bi).push(a);
+    }
+    m.a[k] = a;
+  }
+  for (let k = 0; k < n; k++) {
+    const b = B[m.a[k]], t = m.t[k], d = m.d[k];
+    b.filas.push(k);
+    if (t === 0 || t === 3) {
+      b.ventas += m.tot[k]; b.com += m.com[k];
+      if (t === 0 && (b.uVenta == null || d > b.uVenta)) b.uVenta = d;
+      const y = yearOf(d); b.porAnio[y] = (b.porAnio[y] || 0) + m.tot[k];
+    }
+    if (m.cob[k]) { b.cobrado += m.cob[k]; if (D.esCobro(k) && d <= TODAY && (b.uCobro == null || d > b.uCobro)) b.uCobro = d; }
+    if (b.primera == null || d < b.primera) b.primera = d;
+  }
+  // redondeo a céntimos como ROUND() de Excel (mitades hacia fuera)
+  const r2 = x => (Math.sign(x) * Math.round(Math.abs(x) * 100 + 1e-7) / 100) || 0;   // || 0 evita «-0,00 €»
+  // ---- deuda por barco, repartida entre sus dueños
+  // La deuda se calcula por BARCO, igual que el Excel (CLIENTES AC-AH). Si el barco tuvo varios dueños, los cobros
+  // se reparte según de quién son las facturas que quedan sin pagar (manda la factura que nombra cada cobro). Así la suma de los dueños es siempre la deuda del barco.
+  const rep = new Map();
+  D.apl = new Map(); D.fref = new Map(); D.comp = new Set();   // a qué factura(s) fue cada cobro / recibo
+  const ultMov = a => B[a].filas.reduce((x, k) => Math.max(x, m.d[k]), -1e9);
+  for (const [bi, as] of D.cuentasBarco) {
+    const ks = [];
+    for (const a of as) for (const k of B[a].filas) ks.push(k);
+    const ventas = ks.filter(k => m.t[k] === 0 || m.t[k] === 3).sort((x, y) => m.d[x] - m.d[y] || x - y);
+    let ven, sin, tot, lim = null, plazo = -1, pagB = 0;
+    if (m.v) {
+      // Libro de Eurored: cada fila lleva su vencimiento (CLIENTES AC-AD).
+      //  · total = facturado − cobrado (los recibos emitidos cuentan como cobrados);
+      //  · no vencida = lo pendiente de las filas que vencen después de hoy (entre 0 y el total); vencida = el resto.
+      let fut = 0; tot = 0;
+      // un cobro que nombra su factura («cobro factura C26-2057») paga esa factura: si la factura aún no vence,
+      // ese cobro descuenta de lo «sin vencer», no de lo vencido
+      const vtoF = new Map();
+      for (const k of ks) if ((m.t[k] === 0 || m.t[k] === 3) && m.f[k]) { const fn = String(D.facturas[m.f[k]]).toUpperCase(); vtoF.set(fn, Math.max(vtoF.get(fn) ?? -1e9, m.v[k])); }
+      const vtoDe = k => { if (!m.cob[k]) return m.v[k]; const mm = /factura\s*n?º?\s*(C\d{2}-\d+)/i.exec(D.conceptos[m.c[k]] || ""); const v = mm && vtoF.get(mm[1].toUpperCase()); return v != null && v > m.v[k] ? v : m.v[k]; };
+      for (const k of ks) { const x = m.tot[k] - m.cob[k]; tot += x; if (vtoDe(k) > TODAY) fut += x; if (m.cob[k] && m.d[k] <= TODAY) pagB += m.cob[k]; }
+      tot = r2(tot); sin = r2(Math.max(0, Math.min(tot, r2(fut)))); ven = r2(tot - sin);
+      pagB = r2(ks.reduce((u, k) => u + (m.t[k] === 0 || m.t[k] === 3 ? m.tot[k] : 0), 0) - tot);   // lo ya pagado, para el FIFO
+    } else {
+      // Libro de Chesky (CLIENTES AD-AH con DEUDORES!J4 = hoy): una venta vence a los «días de pago» del cliente
+      // (vacío = 60); los cobros pagan primero lo más antiguo (incluye las «regularización…»). Igual que Eurored, un
+      // recibo domiciliado se da por cobrado desde que se emite; si se devuelve, la devolución vuelve a ser deuda.
+      const p = (D.dvto || [])[bi]; plazo = p == null ? 60 : p; lim = TODAY - plazo;
+      let sv = 0, sn = 0;
+      for (const k of ks) {
+        const t = m.t[k], d = m.d[k];
+        if (t === 0 || t === 3) { if (d <= lim) sv += m.tot[k]; else sn += m.tot[k]; }
+        if (m.cob[k]) pagB += m.cob[k];   // un recibo domiciliado cuenta como cobrado aunque no haya vencido (como Eurored)
+      }
+      sv = r2(sv); sn = r2(sn); pagB = r2(pagB);   // igual que CLIENTES AD, AE y AF
+      ven = r2(sv - pagB >= 0 ? sv - pagB : Math.min(0, sv + sn - pagB)); tot = r2(sv + sn - pagB); sin = r2(tot - ven);
+    }
+    // restos de céntimos del cuadre (p. ej. 0,02 € de hace años) no convierten la deuda en «vencida» ni «antigua»
+    if (Math.abs(ven) < 0.05 && Math.abs(sin) >= 0.05) { sin = tot; ven = 0; }
+    else if (Math.abs(sin) < 0.05 && Math.abs(ven) >= 0.05) { ven = tot; sin = 0; }
+    // Qué ventas quedan sin pagar y de quién son. MANDA LA FACTURA: un cobro que nombra su factura
+    // («cobro factura C26-1392») paga esa factura; un cobro sin factura (recibo, a cuenta…) paga primero lo más
+    // antiguo de SU cliente; lo que sobre paga lo más antiguo del barco. El total del barco no cambia (es el del
+    // Excel); solo cambia a qué dueño se le asigna cuando el barco tuvo varios.
+    const fv = new Map(), fs = new Map(), desde = new Map(), pend = new Map(), facK = new Map(), poolA = new Map();
+    const suma = (mp, a, v) => mp.set(a, (mp.get(a) || 0) + v);
+    // qué aporta cada cobro (o abono) al bolsillo de su cliente, para saber después a qué factura fue cada cobro
+    const aport = new Map(), aporta = (a, k, v) => { if (!aport.has(a)) aport.set(a, []); aport.get(a).push([k, v]); };
+    const anota = (k, rec) => { if (!m.cob[k]) return; let l = D.apl.get(k); if (!l) D.apl.set(k, l = []);
+      for (const [kv, x] of rec) { const fn = D.facturas[m.f[kv]] || "s/n", e = l.find(z => z[0] === fn); if (e) e[1] += x; else l.push([fn, x]); } };
+    // reparte los pagos (en orden) entre los cobros que los hicieron (por fecha); una devolución o cobro negativo
+    // descuenta lo último cobrado antes. Lo que no paga nada se devuelve en «sobra» (pasa a lo más antiguo del barco).
+    const casar = (aps, rec, sobra) => {
+      const pos = []; let deb = 0;   // deb: lo que una devolución no pudo descontar de lo cobrado antes; se descuenta de lo siguiente
+      for (const [k, v] of aps.slice().sort((x, y) => m.d[x[0]] - m.d[y[0]] || x[0] - y[0])) {
+        if (v > 0) { const t = Math.min(v, deb); deb -= t; if (t > 0.005) D.comp.add(k); pos.push([k, v - t]); continue; }
+        let q = -v; for (let i = pos.length - 1; i >= 0 && q > 0.005; i--) { const t = Math.min(pos[i][1], q); if (t > 0.005) D.comp.add(pos[i][0]); pos[i][1] -= t; q -= t; }
+        deb += q;
+      }
+      let i = 0;
+      for (let [kv, x] of rec) while (x > 0.005 && i < pos.length) { const t = Math.min(pos[i][1], x); if (t > 0.005) anota(pos[i][0], [[kv, t]]); pos[i][1] -= t; x -= t; if (pos[i][1] <= 0.005) i++; }
+      if (sobra) for (const [k, v] of pos) if (v > 0.005) sobra.push([k, v]);
+    };
+    for (const k of ventas) {
+      if (m.tot[k] < 0) { pend.set(k, 0); suma(poolA, m.a[k], -m.tot[k]); aporta(m.a[k], k, -m.tot[k]); continue; }   // un abono funciona como un pago de su cliente
+      pend.set(k, m.tot[k]);
+      const fn = String(D.facturas[m.f[k]] || "").toUpperCase();
+      if (fn) { if (!facK.has(fn)) facK.set(fn, []); facK.get(fn).push(k); }
+    }
+    const pagar = (lista, imp, rec) => {
+      for (const k of lista) { if (imp <= 0.005) break; const p = pend.get(k); if (p > 0.005) { const x = Math.min(p, imp); pend.set(k, p - x); imp -= x; if (rec) rec.push([k, x]); } }
+      return imp;
+    };
+    for (const k of ks) {
+      const c = m.cob[k]; if (!c) continue;
+      const mm = /factura\s*n?º?\s*(C\d{2}-\d+)/i.exec(D.conceptos[m.c[k]] || "");
+      // la factura que nombra el cobro o el giro (concepto u observaciones) se enseña tal cual; para el cálculo de la
+      // deuda solo manda la que nombra el concepto («cobro factura …»), como hasta ahora
+      const fr = mm ? mm[1].toUpperCase() : (m.r && m.r[k] ? String(D.facturas[m.r[k]]).toUpperCase() : "");
+      if (fr) D.fref.set(k, fr);
+      const ref = mm && facK.get(mm[1].toUpperCase());
+      if (ref && c > 0) {
+        const rec = []; const s = pagar(ref, c, rec); anota(k, rec); if (s > 0.005) { suma(poolA, m.a[ref[0]], s); aporta(m.a[ref[0]], k, s); }
+        // la factura queda pagada aunque sus líneas dejen restos de redondeo (décimas de céntimo)
+        if (ref.reduce((u, k) => u + pend.get(k), 0) < 0.01) for (const k of ref) pend.set(k, 0);
+      }
+      else { suma(poolA, m.a[k], c); aporta(m.a[k], k, c); }
+    }
+    let pool = 0; const sobra = [];
+    for (const [a, v] of poolA) {
+      if (v > 0.005) { const rec = []; pool += pagar(ventas.filter(k => m.a[k] === a), v, rec); casar(aport.get(a) || [], rec, sobra); }
+      else pool += v;
+    }
+    if (pool > 0.005) { const rec = []; pagar(ventas, pool, rec); casar(sobra, rec, null); }
+    for (const k of ventas) {
+      const out = pend.get(k), a = m.a[k];
+      if (out >= 0.05) {
+        const vencida = m.v ? m.v[k] <= TODAY : m.d[k] <= lim;
+        const mp = vencida ? fv : fs; mp.set(a, (mp.get(a) || 0) + out);
+        if (!desde.has(a)) desde.set(a, m.d[k]);
+      }
+    }
+    // restos de céntimos (redondeos de un pago) no se quedan en otro dueño si hay alguno con deuda de verdad
+    for (const mp of [fv, fs]) if (mp.size > 1 && [...mp.values()].some(v => v >= 0.05)) for (const [a, v] of [...mp]) if (v < 0.05) mp.delete(a);
+    const ultima = as.slice().sort((x, y) => ultMov(y) - ultMov(x))[0];
+    const reparte = (total, mp) => {
+      const out = new Map();
+      if (as.length === 1) { out.set(as[0], total); return out; }
+      const sum = [...mp.values()].reduce((u, v) => u + v, 0);
+      if (Math.abs(total) < 0.005) return out;
+      if (sum < 0.005 || total < 0) { out.set(ultima, total); return out; }   // saldo a favor: al dueño actual
+      const ord = as.filter(a => mp.get(a) > 0.005); let acum = 0;
+      ord.forEach((a, i) => { const v = i === ord.length - 1 ? r2(total - acum) : r2(total * mp.get(a) / sum); acum = r2(acum + v); out.set(a, v); });
+      return out;
+    };
+    // Pendiente de cada factura según el listado de previsión de cobros de Eurored y los cobros posteriores (D.pf):
+    // si cuadra con la deuda del barco, la vencida, la sin vencer, la antigüedad y el dueño salen factura a factura.
+    let pfBarco = false;
+    if (D.pf && tot > 0.05) {
+      const fa = new Map();
+      for (const k of ventas) { const fn = String(D.facturas[m.f[k]] || "").toUpperCase(); if (fn && !fa.has(fn)) fa.set(fn, m.a[k]); }
+      let sp = 0; const L = [];
+      for (const [fn, a] of fa) for (const [p, v, e] of (D.pf[fn] || [])) { sp += p; L.push([a, p, v, e]); }
+      if (L.length && Math.abs(sp - tot) < 0.05) {
+        fv.clear(); fs.clear(); desde.clear(); let pv = 0;
+        for (const [a, p, v, e] of L) {
+          if (v <= TODAY) pv += p;
+          const mp = v <= TODAY ? fv : fs; mp.set(a, (mp.get(a) || 0) + p);
+          if (p >= 0.05 && (!desde.has(a) || e < desde.get(a))) desde.set(a, e);
+        }
+        for (const mp of [fv, fs]) for (const [a, v] of [...mp]) if (v < 0.005) mp.delete(a);
+        ven = r2(Math.min(tot, Math.max(0, pv))); sin = r2(tot - ven); pfBarco = true; D.pfBarcos = (D.pfBarcos || 0) + 1;
+      }
+    }
+    // vencida / sin vencer según las facturas que de verdad quedan pendientes (manda la factura que nombra cada
+    // cobro): si se pagó una factura que aún no vencía, lo que queda es de las anteriores y está vencido.
+    if (!pfBarco) { const pv = [...fv.values()].reduce((u, v) => u + v, 0), ps = [...fs.values()].reduce((u, v) => u + v, 0);
+      // solo en el libro de Chesky (sin vencimiento por fila); el de Eurored ya usa el vencimiento de cada fila
+      if (!m.v && tot > 0.005 && Math.abs(pv + ps - tot) < 0.10) { ven = r2(Math.min(tot, Math.max(0, pv))); sin = r2(tot - ven); } }
+    const rv = reparte(ven, fv), rs = reparte(sin, fs);
+    for (const a of as) rep.set(a, { ven: rv.get(a) || 0, sin: rs.get(a) || 0, plazo, desde: desde.get(a), solo: as.length === 1 });
+  }
+  for (const b of B) {
+    const r = rep.get(b.i);
+    let pag = 0;
+    for (const k of b.filas) if (m.cob[k] && m.d[k] <= TODAY) pag += m.cob[k];
+    b.plazo = r.plazo; b.pagado = r2(pag);
+    b.vencida = r2(r.ven); b.sinVencer = r2(r.sin); b.total = r2(r.ven + r.sin);
+    b.porVencer = m.v ? 0 : r2(b.filas.reduce((s, k) => s + (m.t[k] === 2 && m.d[k] > TODAY ? m.cob[k] : 0), 0));
+    b.saldo = b.total;   // deuda total = vencida + sin vencer
+    b.estado = 0; b.dias = null;
+    if (b.saldo > 0.5) {
+      // antigüedad: la venta más antigua que queda sin cubrir (los cobros del barco pagan primero lo más viejo)
+      const ventas = b.filas.filter(k => m.t[k] === 0 || m.t[k] === 3);
+      let desde = r.desde;
+      if (desde == null && ventas.length) desde = ventas.reduce((x, k) => Math.max(x, m.d[k]), -1e9);
+      b.dias = desde == null ? 0 : Math.max(0, TODAY - desde);
+      b.estado = b.dias <= 90 ? 1 : b.dias <= 365 ? 2 : 3;
+    }
+    b.key = norm(b.nombre + " " + b.titular + " " + b.puerto);
+  }
+  const anios = new Set(m.d.filter(d => d <= TODAY).map(yearOf));
+  D.anios = [...anios].sort((a, b) => a - b);
+  S.anio = S.anio || D.anios[D.anios.length - 1];
+  S.pAnio = S.pAnio || S.anio;
+}
+
+// factura(s) a la(s) que corresponde un cobro o un giro (recibo)
+function facDe(k) {
+  const m = D.mov, l = (D.apl.get(k) || []).filter(z => z[1] > 0.005), c = Math.abs(m.cob[k]);
+  if (D.fref.get(k)) return (m.t[k] === 2 ? "Giro de la factura " : "Factura ") + D.fref.get(k);
+  if (!l.length) return D.fref.get(k) ? "Factura " + D.fref.get(k) : m.cob[k] <= 0 ? "" : D.comp.has(k) ? "compensado con una devolución o regularización" : "a cuenta (sin factura pendiente)";
+  const usado = l.reduce((u, z) => u + z[1], 0), resto = c - usado;
+  if (l.length === 1 && resto < 0.05) return "Factura " + l[0][0];
+  return (l.length === 1 ? "Factura " : "Facturas ") + l.map(z => z[0] + " (" + eur(z[1]) + ")").join(" + ") + (resto >= 0.05 ? " + " + eur(resto) + (D.comp.has(k) ? " compensado" : " a cuenta") : "");
+}
+
+  preparar(data);
+  return { D: D, B: B };
+}
+
+// ======================================================== estado
+let X = null;                  // datos descifrados
+let LIB = {};                  // {E: {D,B}, C: {D,B}}
+const ST = { vista: "hoy", lib: "E", q: "", sq: "", lim: 60 };
+const ICO = {
+  hoy: '<path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',
+  stock: '<path d="M21 8l-9-5-9 5 9 5 9-5z"/><path d="M3 8v8l9 5 9-5V8"/>',
+  aduana: '<path d="M4 21V9l8-5 8 5v12"/><path d="M9 21v-6h6v6"/>',
+  deuda: '<circle cx="12" cy="12" r="9"/><path d="M15 9.5a3 3 0 0 0-3-1.5c-1.7 0-3 1-3 2.2 0 3 6 1.6 6 4.6 0 1.2-1.3 2.2-3 2.2a3 3 0 0 1-3-1.5M12 6v2m0 8v2"/>',
+  agentes: '<rect x="5" y="8" width="14" height="11" rx="3"/><path d="M12 4v4M9 13h.01M15 13h.01"/>'
+};
+const COL = { hoy: "var(--tx)", stock: "var(--st)", aduana: "var(--ad)", deuda: "var(--de)", agentes: "var(--ag)" };
+const NOMBRE = { hoy: "Hoy", stock: "Stock", aduana: "Aduana", deuda: "Deuda", agentes: "Agentes" };
+const NIVEL = { error: "var(--rojo)", aviso: "var(--amb)", ok: "var(--ver)" };
+const ESTADO_TXT = { error: "Revisar", aviso: "Revisar", ok: "Al día" };
+const esAntonio = () => X && X.quien === "antonio";
+const vistas = () => esAntonio() ? ["hoy", "stock", "aduana", "deuda", "agentes"] : ["hoy", "deuda", "stock"];
+
+// ======================================================== arranque
+async function entrar(pw, fresco) {
+  let env = null, data = null;
+  for (const f of ["data_a.enc", "data_c.enc"]) {
+    try { env = await bajar(f, fresco); } catch (e) { continue; }
+    try { data = await descifrar(env, pw); break; } catch (e) { data = null; }
+  }
+  if (!data) return false;
+  X = data; LIB = {};
+  for (const k of ["E", "C"]) if (X[k]) { try { LIB[k] = motorDeuda(X[k]); } catch (e) { console.error(e); } }
+  if (!LIB[ST.lib]) ST.lib = LIB.E ? "E" : "C";
+  if (!vistas().includes(ST.vista)) ST.vista = "hoy";
+  return true;
+}
+async function login() {
+  const pw = $("#pw").value;
+  $("#lerr").textContent = "Abriendo…";
+  if (await entrar(pw, true)) {
+    if ($("#rec").checked) store.set("eu_pw", pw); else store.del("eu_pw");
+    mostrarApp();
+  } else $("#lerr").textContent = "Contraseña incorrecta o sin conexión.";
+}
+function mostrarApp() { $("#login").hidden = true; $("#app").hidden = false; pintarNav(); pintar(); }
+$("#entrar").addEventListener("click", login);
+$("#pw").addEventListener("keydown", e => { if (e.key === "Enter") login(); });
+$("#refrescar").addEventListener("click", async () => {
+  const pw = store.get("eu_pw") || $("#pw").value;
+  toast("Bajando datos…");
+  if (await entrar(pw, true)) { pintar(); toast("Datos al " + X.gen); } else toast("No se pudieron bajar los datos");
+});
+(async () => {
+  if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => { });
+  const pw = store.get("eu_pw");
+  if (pw && await entrar(pw, false)) mostrarApp();
+})();
+
+// ======================================================== navegación
+function pintarNav() {
+  const vs = vistas();
+  $("#nav").style.gridTemplateColumns = "repeat(" + vs.length + ",minmax(0,1fr))";
+  $("#nav").innerHTML = vs.map(v => `<button data-go="${v}" class="${ST.vista === v ? "on" : ""}" style="color:${ST.vista === v ? COL[v] : "var(--mu)"}" ${ST.vista === v ? 'aria-current="page"' : ""}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">${ICO[v]}</svg>${v === "deuda" && !esAntonio() ? "Clientes" : NOMBRE[v]}</button>`).join("");
+}
+function ir(v) { ST.vista = v; ST.lim = 60; pintarNav(); pintar(); window.scrollTo(0, 0); }
+function cab(eye, tit, sub, col) { $("#hEye").textContent = eye; $("#hEye").style.color = col || "var(--mu)"; $("#hTit").textContent = tit; $("#hSub").textContent = sub || ""; }
+function pintar() { V[ST.vista](); }
+
+// ======================================================== cálculos
+function deudaLib(k) {
+  const L = LIB[k]; if (!L) return null;
+  const deu = L.B.filter(b => b.saldo > 0.5);
+  return { L, deu, total: deu.reduce((s, b) => s + b.saldo, 0), ven: deu.reduce((s, b) => s + b.vencida, 0), sv: deu.reduce((s, b) => s + b.sinVencer, 0) };
+}
+function cobros(k, n) {
+  const L = LIB[k]; if (!L) return [];
+  const m = L.D.mov, out = [];
+  for (let i = m.d.length - 1; i >= 0; i--) if (L.D.esCobro(i) && m.cob[i] > 0 && m.d[i] <= TODAY) out.push(i);
+  out.sort((a, b) => m.d[b] - m.d[a] || b - a);
+  return out.slice(0, n).map(i => ({ d: m.d[i], b: L.B[m.a[i]], imp: m.cob[i], c: L.D.conceptos[m.c[i]] }));
+}
+function llegadas() {
+  const s = X.stock; if (!s) return [];
+  const g = new Map();
+  for (const it of s.items) for (const a of it.a) {
+    const k = a[0]; if (!g.has(k)) g.set(k, { f: k, u: 0, fac: new Set(), n: 0 });
+    const x = g.get(k); x.u += a[1] || 0; x.n++; if (a[2]) x.fac.add(a[2]);
+  }
+  const p = f => { const [d, m, y] = f.split("/"); return y + m + d; };
+  return [...g.values()].sort((a, b) => p(a.f) < p(b.f) ? -1 : 1);
+}
+const stockTotal = () => X.stock ? X.stock.items.reduce((s, x) => s + (x.s > 0 ? x.s : 0), 0) : 0;
+const conStock = () => X.stock ? X.stock.items.filter(x => x.s > 0).length : 0;
+function fichaFila(b, lib) {
+  return `<button class="row" data-ficha="${lib}:${b.i}"><div style="min-width:0"><div class="t">${esc(b.nombre)}</div><div class="d">${esc(b.titular)}${b.puerto ? " · " + esc(b.puerto) : ""}</div></div>
+    <div style="text-align:right;flex:none"><div class="n" style="font-weight:650">${b.saldo > 0.5 ? eur(b.saldo) : '<span class="e0">al día</span>'}</div>${b.saldo > 0.5 ? `<div class="est ${ESTADOS[b.estado][1]}">${ESTADOS[b.estado][0]}${b.vencida > 0.5 ? " · vencida " + eur0(b.vencida) : ""}</div>` : ""}</div></button>`;
+}
+function avisoHTML(a, detalle) {
+  return `<div class="card" style="padding:12px 14px"><div style="display:flex;gap:12px;align-items:flex-start">
+    <span class="dot" style="background:${NIVEL[a.nv]}"></span><div style="flex:1;min-width:0">
+    <div style="display:flex;justify-content:space-between;gap:8px;align-items:baseline"><span style="font-size:15px;font-weight:650">${esc(a.n)}</span><span class="est" style="color:${NIVEL[a.nv]}">${ESTADO_TXT[a.nv]}</span></div>
+    <div class="mu" style="font-size:12px;margin-top:2px">${esc(a.rv)}${a.f ? " · " + esc(a.f) : ""}</div>
+    <div style="font-size:14px;line-height:1.35;margin-top:6px">${esc(a.t)}</div>
+    ${detalle && a.dt && a.dt.length ? `<details><summary>Ver detalle (${a.dt.length})</summary><ul>${a.dt.map(x => `<li>${esc(x)}</li>`).join("")}</ul></details>` : ""}
+    </div></div></div>`;
+}
+
+// ======================================================== vistas
+const V = {
+  hoy() {
+    cab(esAntonio() ? "EURORED" : "EURORED · CHESQUI", "Hoy", "Datos al " + X.gen, "var(--mu)");
+    let h = "";
+    if (esAntonio()) {
+      const av = (X.avisos || []).filter(a => a.nv !== "ok");
+      h += `<section class="card" aria-label="Avisos de los agentes"><h2>Avisos de los agentes ${av.length ? `<span class="pill">${av.length} por revisar</span>` : '<span class="est e0">Todo al día</span>'}</h2>
+        ${(av.length ? av : (X.avisos || [])).slice(0, 5).map(a => `<div class="av"><span class="dot" style="background:${NIVEL[a.nv]}"></span><div><strong>${esc(a.n)} ·</strong> ${esc(a.t)}</div></div>`).join("") || '<div class="mu">Sin avisos.</div>'}
+        <button class="more" data-go="agentes">Ver todos los avisos</button></section>`;
+      const E = deudaLib("E"), C = deudaLib("C"), ad = X.aduana;
+      h += `<div class="grid2">
+        <button class="tile" data-go="stock"><span class="k" style="color:var(--st)">STOCK</span><span class="v n">${uds(stockTotal())}</span><span class="s">uds · ${conStock()} refs con stock</span></button>
+        <button class="tile" data-go="aduana"><span class="k" style="color:var(--ad)">ADUANA</span><span class="v n">${ad ? ad.n + " DVD" : "—"}</span><span class="s">${ad ? "garantía " + eur0(ad.gar) : "sin datos"}</span></button>
+        <button class="tile" data-go="deuda" data-lib="E"><span class="k" style="color:var(--de)">DEUDA EURORED</span><span class="v n">${E ? eur0(E.total) : "—"}</span><span class="s">${E ? "vencida " + eur0(E.ven) : "sin datos"}</span></button>
+        <button class="tile" data-go="deuda" data-lib="C"><span class="k" style="color:var(--de)">DEUDA CHESKY</span><span class="v n">${C ? eur0(C.total) : "—"}</span><span class="s">${C ? "vencida " + eur0(C.ven) : "sin datos"}</span></button></div>`;
+      const ll = llegadas().slice(0, 4);
+      if (ll.length) h += `<section class="card"><h2>Próximas llegadas</h2>${ll.map(x => `<div class="fila"><span class="l">${esc(x.f)}${x.fac.size ? " · " + esc([...x.fac].join(", ")) : ""}</span><span class="r n mu">${uds(x.u)} uds</span></div>`).join("")}</section>`;
+      const cb = cobros("E", 5);
+      if (cb.length) h += `<section class="card"><h2>Últimos cobros</h2>${cb.map(c => `<div class="fila"><span class="l">${fshort(c.d)} · ${esc(c.b.nombre)}</span><span class="r n">${eur(c.imp)}</span></div>`).join("")}</section>`;
+    } else {
+      const C = deudaLib("C");
+      if (C) h += `<section class="card" style="background:#2A2110;border-color:#5C4517"><div style="font-size:13px;color:#F3DDB0">Deuda de tus clientes</div><div class="big n">${eur(C.total)}</div>
+        <div class="grid2" style="margin-top:10px"><div><div class="n" style="font-size:18px;font-weight:650">${eur0(C.ven)}</div><div style="font-size:12px;color:#F3DDB0">vencida</div></div><div><div class="n" style="font-size:18px;font-weight:650">${eur0(C.sv)}</div><div style="font-size:12px;color:#F3DDB0">sin vencer</div></div></div>
+        <button class="more" data-go="deuda" style="border-color:#5C4517">Ver tus clientes</button></section>`;
+      const cb = cobros("C", 6);
+      if (cb.length) h += `<section class="card"><h2>Últimos cobros</h2>${cb.map(c => `<div class="fila"><span class="l">${fshort(c.d)} · ${esc(c.b.nombre)}</span><span class="r n">${eur(c.imp)}</span></div>`).join("")}</section>`;
+      h += `<section class="card"><h2>¿Hay stock?</h2><div class="mu" style="font-size:14px">Busca una medida en la pestaña Stock.</div><button class="more" data-go="stock">Buscar en el stock</button></section>`;
+    }
+    $("#v").innerHTML = h;
+  },
+
+  stock() {
+    const s = X.stock;
+    cab("STOCK", "Existencias", s ? "Datos al " + s.fecha : "Sin datos", "var(--st)");
+    if (!s) { $("#v").innerHTML = '<div class="card mu">La app no trae datos de stock.</div>'; return; }
+    let h = `<div><label for="sq">Buscar referencia o medida</label><input id="sq" type="search" placeholder="0,60 140 13,5 · K6014…" value="${esc(ST.sq)}" style="margin-top:6px"></div><div id="sres"></div>`;
+    if (esAntonio()) {
+      const urg = s.pedidos.filter(p => p.e === "urgente"), rev = s.pedidos.filter(p => p.e === "revisar");
+      h += `<div class="grid3"><div class="card" style="padding:12px"><div class="n" style="font-size:22px;font-weight:650">${conStock()}</div><div class="mu" style="font-size:12px">refs con stock</div></div>
+        <div class="card" style="padding:12px"><div class="n" style="font-size:22px;font-weight:650">${uds(s.items.reduce((a, x) => a + (x.f || 0), 0))}</div><div class="mu" style="font-size:12px">uds en fábrica</div></div>
+        <div class="card" style="padding:12px;background:#2A1218;border-color:#5A2330"><div class="n" style="font-size:22px;font-weight:650;color:var(--st)">${urg.length + rev.length}</div><div style="font-size:12px;color:#F3C6CC">a pedir</div></div></div>`;
+      h += `<section class="card"><h2>Para pedir</h2>${[...urg, ...rev].slice(0, 30).map(p => `<div class="fila"><span class="l">${esc(p.r)} · ${esc(p.d)}<div class="mu" style="font-size:12px">quedan ${uds(p.u)} · pedir ${uds(p.p)}</div></span><span class="r est" style="color:${p.e === "urgente" ? "var(--rojo)" : "var(--amb)"}">${p.e === "urgente" ? "Urgente" : "Revisar"}</span></div>`).join("") || '<div class="mu">Nada que pedir.</div>'}</section>`;
+    }
+    const ll = llegadas();
+    h += `<section class="card"><h2>En camino</h2>${ll.map(x => `<div class="fila"><span class="l">${esc(x.f)}${esAntonio() && x.fac.size ? " · " + esc([...x.fac].join(", ")) : ""}</span><span class="r n mu">${uds(x.u)} uds · ${x.n} refs</span></div>`).join("") || '<div class="mu">Nada en camino.</div>'}</section>`;
+    $("#v").innerHTML = h;
+    const inp = $("#sq"); inp.addEventListener("input", () => { ST.sq = inp.value; buscarStock(); }); buscarStock();
+  },
+
+  aduana() {
+    const a = X.aduana, du = X.duas;
+    cab("ADUANA", "Depósito aduanero", a ? "Datos al " + a.fecha : "Sin datos", "var(--ad)");
+    if (!a) { $("#v").innerHTML = '<div class="card mu">La app no trae datos de aduana.</div>'; return; }
+    const pct = Math.min(100, a.gar / a.lim * 100);
+    let h = `<section class="card" style="background:#0F2A1E;border-color:#1F5A3D"><div style="font-size:13px;color:#BFEBD3">Garantía al 8 % hoy</div><div class="big n">${eur(a.gar)}</div>
+      <div class="bar" role="img" aria-label="${Math.round(pct)} % del límite de ${eur0(a.lim)}"><i style="width:${pct}%;background:${pct > 90 ? "var(--rojo)" : pct > 75 ? "var(--amb)" : "var(--ad)"}"></i></div>
+      <div style="font-size:12px;color:#BFEBD3;margin-top:6px">${Math.round(pct)} % del límite de ${eur0(a.lim)}</div>
+      <div class="grid2" style="margin-top:12px"><div><div class="n" style="font-size:18px;font-weight:650">${eur0(a.v)}</div><div style="font-size:12px;color:#BFEBD3">valor en depósito</div></div>
+      <div><div class="n" style="font-size:18px;font-weight:650">${uds(a.u)} uds</div><div style="font-size:12px;color:#BFEBD3">${a.n} DVD · ${uds(a.refs)} refs</div></div></div></section>`;
+    if (du) h += `<section class="card"><h2>DUAS de Coruña <span class="pill">${du.pend} sin aviso</span></h2><div class="mu" style="font-size:13px;margin-bottom:6px">Con DAE y sin aviso de salida: ${du.pend} · ${esc(du.fecha || "")}</div>
+      ${du.nuevas.length ? `<details open><summary>Añadidos en el último «Actualizar Todo» (${du.nuevas.length})</summary><ul>${du.nuevas.map(x => `<li>${esc(x)}</li>`).join("")}</ul></details>` : ""}</section>`;
+    const vie = a.dvds.slice().sort((x, y) => (x.y || "").localeCompare(y.y || "") || y.v - x.v).slice(0, 15);
+    h += `<section class="card"><h2>DVD más antiguos con mercancía</h2>${vie.map(d => `<div class="fila"><span class="l">${esc(d.y)} · ${esc(d.id)}</span><span class="r n mu">${uds(d.u)} uds · ${eur0(d.v)}</span></div>`).join("")}</section>`;
+    const may = a.dvds.slice().sort((x, y) => y.v - x.v).slice(0, 10);
+    h += `<section class="card"><h2>DVD con más valor</h2>${may.map(d => `<div class="fila"><span class="l">${esc(d.id)}</span><span class="r n">${eur0(d.v)}</span></div>`).join("")}</section>`;
+    $("#v").innerHTML = h;
+  },
+
+  deuda() {
+    if (!esAntonio()) ST.lib = "C";
+    const R = deudaLib(ST.lib);
+    cab("DEUDA", esAntonio() ? "Clientes y cobros" : "Tus clientes", X.deudaFecha ? "Libros al " + X.deudaFecha : "", "var(--de)");
+    if (!R) { $("#v").innerHTML = '<div class="card mu">La app no trae datos de deuda.</div>'; return; }
+    let h = "";
+    if (esAntonio()) h += `<div class="seg" role="group" aria-label="Libro"><button data-lib="E" class="${ST.lib === "E" ? "on" : ""}" aria-pressed="${ST.lib === "E"}">Eurored</button><button data-lib="C" class="${ST.lib === "C" ? "on" : ""}" aria-pressed="${ST.lib === "C"}">Chesky</button></div>`;
+    h += `<section class="card" style="background:#2A2110;border-color:#5C4517"><div style="font-size:13px;color:#F3DDB0">Deuda total hoy · ${R.deu.length} cuentas</div><div class="big n">${eur(R.total)}</div>
+      <div class="grid2" style="margin-top:10px"><div><div class="n" style="font-size:18px;font-weight:650">${eur0(R.ven)}</div><div style="font-size:12px;color:#F3DDB0">vencida</div></div><div><div class="n" style="font-size:18px;font-weight:650">${eur0(R.sv)}</div><div style="font-size:12px;color:#F3DDB0">sin vencer</div></div></div></section>`;
+    h += `<div><label for="dq">Buscar barco, cliente o puerto</label><input id="dq" type="search" value="${esc(ST.q)}" style="margin-top:6px"></div>
+      <section class="card"><h2 id="dtit">Cuentas con deuda</h2><div id="dres"></div></section>`;
+    const cb = cobros(ST.lib, 12);
+    h += `<section class="card"><h2>Últimos cobros</h2>${cb.map(c => `<div class="fila"><span class="l">${fshort(c.d)} · ${esc(c.b.nombre)}<div class="mu" style="font-size:12px">${esc(c.c)}</div></span><span class="r n">${eur(c.imp)}</span></div>`).join("") || '<div class="mu">Sin cobros.</div>'}</section>`;
+    $("#v").innerHTML = h;
+    const inp = $("#dq"); inp.addEventListener("input", () => { ST.q = inp.value; ST.lim = 60; listaDeuda(); }); listaDeuda();
+  },
+
+  agentes() {
+    cab("AGENTES", "Avisos del día", "Lo que revisa cada agente en cada «Actualizar Todo»", "var(--ag)");
+    $("#v").innerHTML = (X.avisos || []).map(a => avisoHTML(a, true)).join("") || '<div class="card mu">Sin avisos.</div>';
+  }
+};
+
+function buscarStock() {
+  const el = $("#sres"); if (!el) return;
+  const q = norm(ST.sq).replace(/,/g, ".").split(/\s+/).filter(Boolean);
+  if (!q.length) { el.innerHTML = ""; return; }
+  const r = X.stock.items.filter(x => { const k = norm(x.r + " " + x.d).replace(/,/g, "."); return q.every(t => k.includes(t)); }).slice(0, 40);
+  el.innerHTML = `<section class="card"><h2>${r.length ? r.length + (r.length === 40 ? "+" : "") + " resultados" : "Sin resultados"}</h2>${r.map(x => {
+    const cam = x.a.reduce((s, a) => s + (a[1] || 0), 0);
+    return `<div class="fila"><span class="l">${esc(x.d)}<div class="mu" style="font-size:12px">${esc(x.r)}${cam ? " · en camino " + uds(cam) + " (" + esc(x.a[0][0]) + ")" : ""}${x.f ? " · fábrica " + uds(x.f) : ""}</div></span><span class="r n" style="font-weight:650;color:${x.s > 0 ? "var(--tx)" : "var(--rojo)"}">${uds(x.s)}</span></div>`;
+  }).join("")}</section>`;
+}
+function listaDeuda() {
+  const R = deudaLib(ST.lib), q = norm(ST.q).trim();
+  let l = q ? R.L.B.filter(b => b.key.includes(q)) : R.deu.slice();
+  l.sort((a, b) => b.saldo - a.saldo);
+  $("#dtit").textContent = q ? l.length + " cuentas" : "Cuentas con deuda";
+  $("#dres").innerHTML = l.slice(0, ST.lim).map(b => fichaFila(b, ST.lib)).join("") || '<div class="mu">Ninguna cuenta coincide.</div>' +
+    "";
+  if (l.length > ST.lim) $("#dres").insertAdjacentHTML("beforeend", `<button class="more" data-mas="1">Ver más (${l.length - ST.lim})</button>`);
+}
+function ficha(lib, i) {
+  const L = LIB[lib], b = L.B[i], m = L.D.mov;
+  const filas = b.filas.slice().sort((x, y) => m.d[y] - m.d[x] || y - x).slice(0, 60);
+  const anio = yearOf(TODAY);
+  $("#hojaIn").innerHTML = `<div style="display:flex;justify-content:space-between;gap:10px;align-items:flex-start">
+      <div style="min-width:0"><div class="eyebrow" style="color:var(--de)">${lib === "E" ? "EURORED" : "CHESKY"}</div><h2 style="margin:2px 0 0;font-size:22px">${esc(b.nombre)}</h2><div class="sub">${esc(b.titular)}${b.puerto ? " · " + esc(b.puerto) : ""}</div></div>
+      <button class="ib" id="cerrar" aria-label="Cerrar"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+    <div class="grid3" style="margin-top:14px"><div class="card" style="padding:12px"><div class="n" style="font-weight:650">${eur0(b.saldo)}</div><div class="mu" style="font-size:12px">debe hoy</div></div>
+      <div class="card" style="padding:12px"><div class="n" style="font-weight:650">${eur0(b.vencida || 0)}</div><div class="mu" style="font-size:12px">vencida</div></div>
+      <div class="card" style="padding:12px"><div class="n" style="font-weight:650">${eur0(b.porAnio[anio] || 0)}</div><div class="mu" style="font-size:12px">ventas ${anio}</div></div></div>
+    ${b.tel ? `<a class="more" style="display:flex;align-items:center;justify-content:center;text-decoration:none;color:var(--tx)" href="tel:${esc(b.tel.split("/")[0].replace(/\s/g, ""))}">Llamar · ${esc(b.tel)}</a>` : ""}
+    <section class="card" style="margin-top:12px"><h2>Movimientos</h2>${filas.map(k => {
+      const fac = L.D.facturas[m.f[k]] || "", con = L.D.conceptos[m.c[k]] || "";
+      const cargo = m.tot[k], abono = m.cob[k];
+      return `<div class="fila"><span class="l"><span class="mu n">${fshort(m.d[k])}</span> ${fac ? esc(fac) + " · " : ""}${esc(con)}</span><span class="r n" style="color:${abono ? "var(--ver)" : "var(--tx)"}">${abono ? "−" + eur(abono) : cargo ? eur(cargo) : ""}</span></div>`;
+    }).join("")}${b.filas.length > 60 ? `<div class="mu" style="font-size:12px;margin-top:8px">Se ven los 60 movimientos más recientes de ${b.filas.length}.</div>` : ""}</section>`;
+  $("#hoja").hidden = false;
+  $("#cerrar").focus();
+}
+function cerrarHoja() { $("#hoja").hidden = true; }
+
+document.addEventListener("click", e => {
+  const t = e.target.closest("[data-go],[data-lib],[data-ficha],[data-mas],#cerrar");
+  if (!t) { if (e.target.id === "hoja") cerrarHoja(); return; }
+  if (t.id === "cerrar") return cerrarHoja();
+  if (t.dataset.ficha) { const [lib, i] = t.dataset.ficha.split(":"); return ficha(lib, +i); }
+  if (t.dataset.mas) { ST.lim += 60; return listaDeuda(); }
+  if (t.dataset.lib) { ST.lib = t.dataset.lib; ST.q = ""; ST.lim = 60; }
+  if (t.dataset.go) return ir(t.dataset.go);
+  pintar();
+});
+document.addEventListener("keydown", e => { if (e.key === "Escape" && !$("#hoja").hidden) cerrarHoja(); });
+</script>
+</body>
+</html>
